@@ -391,3 +391,38 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     showLogin();
   }
 });
+
+const changePasswordBtn = document.getElementById("changePasswordBtn");
+
+if (changePasswordBtn) {
+  changePasswordBtn.addEventListener("click", async () => {
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("passwordMessage");
+
+    if (newPassword.length < 8) {
+      message.textContent = "كلمة المرور يجب أن تكون 8 أحرف على الأقل";
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      message.textContent = "كلمتا المرور غير متطابقتين";
+      return;
+    }
+
+    message.textContent = "جاري تغيير كلمة المرور...";
+
+    const { error } = await supabaseClient.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) {
+      message.textContent = "حدث خطأ: " + error.message;
+      return;
+    }
+
+    message.textContent = "تم تغيير كلمة المرور بنجاح!";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+  });
+}
