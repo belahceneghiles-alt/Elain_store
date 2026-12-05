@@ -21,27 +21,16 @@
 
     <main class="admin-main">
 
-      <!-- تسجيل الدخول -->
       <section id="loginSection" class="login-card">
         <h1>مرحباً بك</h1>
         <p>سجل الدخول لإدارة متجرك.</p>
 
         <form id="loginForm">
           <label for="email">البريد الإلكتروني</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="example@email.com"
-            required
-          >
+          <input type="email" id="email" placeholder="example@email.com" required>
 
           <label for="password">كلمة المرور</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="كلمة المرور"
-            required
-          >
+          <input type="password" id="password" placeholder="كلمة المرور" required>
 
           <button type="submit" class="primary-button">
             تسجيل الدخول
@@ -51,7 +40,6 @@
         </form>
       </section>
 
-      <!-- لوحة الإدارة -->
       <section id="dashboardSection" hidden>
 
         <div class="dashboard-heading">
@@ -65,6 +53,23 @@
           </button>
         </div>
 
+        <!-- تغيير كلمة المرور -->
+        <section class="editor-card">
+          <h2>تغيير كلمة المرور</h2>
+
+          <label for="newPassword">كلمة المرور الجديدة</label>
+          <input type="password" id="newPassword" placeholder="كلمة المرور الجديدة">
+
+          <label for="confirmPassword">تأكيد كلمة المرور</label>
+          <input type="password" id="confirmPassword" placeholder="أعد كتابة كلمة المرور">
+
+          <button type="button" id="changePasswordBtn" class="primary-button">
+            تغيير كلمة المرور
+          </button>
+
+          <p id="passwordMessage" class="message"></p>
+        </section>
+
         <div class="stats-card">
           <span>إجمالي المنتجات</span>
           <strong id="totalProducts">0</strong>
@@ -76,50 +81,21 @@
           <form id="productForm">
 
             <label for="productName">اسم المنتج</label>
-            <input
-              type="text"
-              id="productName"
-              placeholder="مثلاً: حقيبة أنيقة"
-              required
-            >
+            <input type="text" id="productName" placeholder="مثلاً: حقيبة أنيقة" required>
 
             <label for="productPrice">السعر بالدينار</label>
-            <input
-              type="number"
-              id="productPrice"
-              min="0"
-              step="0.01"
-              placeholder="مثلاً: 3500"
-              required
-            >
+            <input type="number" id="productPrice" min="0" step="0.01" placeholder="مثلاً: 3500" required>
 
             <label for="productCategory">التصنيف</label>
-            <input
-              type="text"
-              id="productCategory"
-              placeholder="مثلاً: إكسسوارات"
-            >
+            <input type="text" id="productCategory" placeholder="مثلاً: إكسسوارات">
 
             <label for="productDescription">وصف المنتج</label>
-            <textarea
-              id="productDescription"
-              placeholder="اكتب وصفاً قصيراً..."
-              rows="4"
-            ></textarea>
+            <textarea id="productDescription" placeholder="اكتب وصفاً قصيراً..." rows="4"></textarea>
 
             <label for="productImage">صورة المنتج</label>
-            <input
-              type="file"
-              id="productImage"
-              accept="image/*"
-            >
+            <input type="file" id="productImage" accept="image/*">
 
-            <img
-              id="imagePreview"
-              class="image-preview"
-              alt="معاينة الصورة"
-              hidden
-            >
+            <img id="imagePreview" class="image-preview" alt="معاينة الصورة" hidden>
 
             <label class="availability-label">
               <input type="checkbox" id="productAvailable" checked>
@@ -131,12 +107,7 @@
                 حفظ المنتج
               </button>
 
-              <button
-                type="button"
-                id="cancelEditButton"
-                class="cancel-button"
-                hidden
-              >
+              <button type="button" id="cancelEditButton" class="cancel-button" hidden>
                 إلغاء التعديل
               </button>
             </div>
@@ -163,27 +134,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <section class="password-section">
-  <h2>Change Password</h2>
-
-  <input
-    type="password"
-    id="newPassword"
-    placeholder="New password"
-  >
-
-  <input
-    type="password"
-    id="confirmPassword"
-    placeholder="Confirm new password"
-  >
-
-  <button id="changePasswordBtn">
-    Change Password
-  </button>
-
-  <p id="passwordMessage"></p>
-</section>
   <script src="admin.js"></script>
 
 </body>
